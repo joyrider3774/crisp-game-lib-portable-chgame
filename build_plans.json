@@ -1,11 +1,7 @@
 {
- "accelb": {
-  "rev0": "cuts3+hb208+flashcode+view96+grid",
-  "rev1": "cuts3+hb208+flashcode+view96+grid"
- },
  "aeralbar": {
-  "rev1": "cuts1",
-  "rev0": "cuts1"
+  "rev0": "cuts1",
+  "rev1": "cuts1"
  },
  "antlion": {
   "rev0": "cuts3+hb176+grid",
@@ -35,33 +31,21 @@
   "rev0": "cuts1",
   "rev1": "cuts1"
  },
- "bamboo": {
-  "rev0": "defaults",
-  "rev1": "defaults"
- },
  "bargehop": {
   "rev0": "defaults",
   "rev1": "defaults"
- },
- "baroll": {
-  "rev0": "cuts1",
-  "rev1": "cuts1"
  },
  "baserunnerdash": {
   "rev0": "defaults",
   "rev1": "defaults"
  },
  "bblast": {
-  "rev0": "cuts3+hb32+flashdraw",
-  "rev1": "cuts3+hb32+flashdraw"
+  "rev0": "cuts3+hb32+flashcode",
+  "rev1": "cuts3+hb32+flashcode"
  },
  "bcannon": {
   "rev0": "cuts3+hb288+flashcode+view96+grid",
   "rev1": "cuts3+hb288+flashcode+view96+grid"
- },
- "bladedancer": {
-  "rev0": "defaults",
-  "rev1": "defaults"
  },
  "blastbuoy": {
   "rev0": "cuts1+hb192",
@@ -100,12 +84,8 @@
   "rev1": "cuts1+hb192"
  },
  "bridgecross": {
-  "rev0": "defaults",
-  "rev1": "defaults"
- },
- "bsfish": {
-  "rev0": "cuts3+hb256+grid",
-  "rev1": "cuts3+hb256+grid"
+  "rev1": "defaults",
+  "rev0": "defaults"
  },
  "bwalls": {
   "rev0": "cuts1+hb192",
@@ -119,25 +99,9 @@
   "rev0": "cuts3+hb256+flashcode+grid",
   "rev1": "cuts3+hb256+flashcode+grid"
  },
- "catapult": {
-  "rev0": "defaults",
-  "rev1": "defaults"
- },
  "catep": {
   "rev0": "defaults",
   "rev1": "defaults"
- },
- "chargebeam": {
-  "rev0": "defaults",
-  "rev1": "defaults"
- },
- "cleaner": {
-  "rev0": "cuts3+hb208+flashcode+view96+grid",
-  "rev1": "cuts3+hb208+flashcode+view96+grid"
- },
- "cleanrobo": {
-  "rev0": "defaults+grid",
-  "rev1": "defaults+grid"
  },
  "clockturret": {
   "rev0": "cuts1",
@@ -154,10 +118,6 @@
  "count": {
   "rev0": "cuts1+hb128",
   "rev1": "cuts1+hb128"
- },
- "counterb": {
-  "rev0": "cuts3+hb240+grid",
-  "rev1": "cuts3+hb240+grid"
  },
  "crossline": {
   "rev0": "cuts3+hb208+flashcode+view80+grid",
@@ -191,10 +151,6 @@
   "rev0": "defaults",
   "rev1": "defaults"
  },
- "dfight": {
-  "rev0": "cuts3+hb256+grid",
-  "rev1": "cuts3+hb256+grid"
- },
  "divarr": {
   "rev0": "cuts1+hb192",
   "rev1": "cuts1+hb192"
@@ -207,10 +163,6 @@
   "rev0": "cuts3+hb352+flashcode+grid",
   "rev1": "cuts3+hb352+flashcode+grid"
  },
- "doshin": {
-  "rev0": "defaults",
-  "rev1": "defaults"
- },
  "earock": {
   "rev0": "cuts1+hb192+grid",
   "rev1": "cuts1+hb192+grid"
@@ -220,8 +172,8 @@
   "rev1": "cuts1"
  },
  "elastichero": {
-  "rev0": "defaults",
-  "rev1": "defaults"
+  "rev1": "defaults",
+  "rev0": "defaults"
  },
  "embattled": {
   "rev0": "cuts1+hb128",
@@ -244,18 +196,10 @@
   "rev1": "cuts3+hb80+flashcode"
  },
  "flipo": {
-  "rev0": "cuts3+hb224+flashcode+view96+grid",
-  "rev1": "cuts3+hb224+flashcode+view96+grid"
+  "rev0": "cuts3+hb224+flashcode+grid",
+  "rev1": "cuts3+hb224+flashcode+grid"
  },
  "floater": {
-  "rev0": "defaults",
-  "rev1": "defaults"
- },
- "floors5": {
-  "rev0": "defaults",
-  "rev1": "defaults"
- },
- "footlaser": {
   "rev0": "defaults",
   "rev1": "defaults"
  },
@@ -281,7 +225,7 @@
  },
  "geoerase": {
   "rev0": "cuts3+hb224+flashcode+view88+grid",
-  "rev1": "cuts3+hb224+flashcode+view96+grid"
+  "rev1": "cuts3+hb224+flashcode+view88+grid"
  },
  "geyserhop": {
   "rev0": "cuts1",
@@ -294,10 +238,6 @@
  "gloop": {
   "rev0": "cuts1+grid",
   "rev1": "cuts1+grid"
- },
- "golfme": {
-  "rev0": "defaults",
-  "rev1": "defaults"
  },
  "gpress": {
   "rev0": "cuts1+hb192",
@@ -322,14 +262,6 @@
  "gravitywell": {
   "rev0": "cuts3+hb256+grid",
   "rev1": "cuts3+hb256+grid"
- },
- "grenadier": {
-  "rev0": "cuts1",
-  "rev1": "cuts1"
- },
- "growth": {
-  "rev0": "defaults",
-  "rev1": "defaults"
  },
  "hexmin": {
   "rev0": "defaults",
@@ -359,17 +291,9 @@
   "rev0": "defaults",
   "rev1": "defaults"
  },
- "intow": {
-  "rev0": "cuts1",
-  "rev1": "cuts1"
- },
  "invincibleman": {
   "rev0": "cuts3+hb400+flashcode+view96+grid",
   "rev1": "cuts3+hb400+flashcode+view96+grid"
- },
- "islash": {
-  "rev0": "defaults",
-  "rev1": "defaults"
  },
  "jetstream": {
   "rev0": "cuts3+hb256+flashcode+view96+grid",
@@ -387,10 +311,6 @@
   "rev0": "defaults",
   "rev1": "defaults"
  },
- "kite": {
-  "rev0": "cuts3+hb320+flashcode+grid",
-  "rev1": "cuts3+hb320+flashcode+grid"
- },
  "kitemaster": {
   "rev0": "defaults",
   "rev1": "defaults"
@@ -400,8 +320,8 @@
   "rev1": "defaults"
  },
  "ladderdrop": {
-  "rev0": "cuts1+hb192",
-  "rev1": "cuts1+hb192"
+  "rev0": "cuts3+hb144+flashcode",
+  "rev1": "cuts3+hb144+flashcode"
  },
  "laserfortress": {
   "rev0": "defaults",
@@ -411,17 +331,9 @@
   "rev0": "defaults",
   "rev1": "defaults"
  },
- "liedown": {
-  "rev0": "defaults",
-  "rev1": "defaults"
- },
  "liftup": {
   "rev0": "cuts1",
   "rev1": "cuts1"
- },
- "lightdark": {
-  "rev0": "defaults",
-  "rev1": "defaults"
  },
  "lineb": {
   "rev0": "cuts1+grid",
@@ -440,16 +352,12 @@
   "rev1": "cuts1+hb192"
  },
  "marusansi": {
-  "rev0": "defaults",
-  "rev1": "defaults"
+  "rev1": "defaults",
+  "rev0": "defaults"
  },
  "meteoplanet": {
   "rev0": "cuts1",
   "rev1": "cuts1"
- },
- "mfield": {
-  "rev0": "defaults",
-  "rev1": "defaults"
  },
  "microbialfocus": {
   "rev0": "cuts1",
@@ -479,10 +387,6 @@
   "rev0": "cuts3+hb240+grid",
   "rev1": "cuts3+hb240+grid"
  },
- "mrider": {
-  "rev0": "defaults",
-  "rev1": "defaults"
- },
  "neonpollinator": {
   "rev0": "cuts1+grid",
   "rev1": "cuts1+grid"
@@ -492,10 +396,6 @@
   "rev1": "cuts3+hb80"
  },
  "nsclimb": {
-  "rev0": "defaults",
-  "rev1": "defaults"
- },
- "numberball": {
   "rev0": "defaults",
   "rev1": "defaults"
  },
@@ -535,10 +435,6 @@
   "rev0": "cuts1",
   "rev1": "cuts1"
  },
- "photonline": {
-  "rev0": "defaults",
-  "rev1": "defaults"
- },
  "pileup": {
   "rev0": "cuts1+hb160",
   "rev1": "cuts1+hb160"
@@ -559,10 +455,6 @@
   "rev0": "cuts1",
   "rev1": "cuts1"
  },
- "portalj": {
-  "rev0": "defaults",
-  "rev1": "defaults"
- },
  "pressbound": {
   "rev0": "cuts1",
   "rev1": "cuts1"
@@ -575,10 +467,6 @@
   "rev0": "cuts1",
   "rev1": "cuts1"
  },
- "pumppress": {
-  "rev0": "defaults",
-  "rev1": "defaults"
- },
  "quantumleaper": {
   "rev0": "cuts1+grid",
   "rev1": "cuts1+grid"
@@ -588,10 +476,6 @@
   "rev1": "cuts3+hb240+flashdraw+grid"
  },
  "rbdrive": {
-  "rev0": "defaults",
-  "rev1": "defaults"
- },
- "rebirth": {
   "rev0": "defaults",
   "rev1": "defaults"
  },
@@ -618,10 +502,6 @@
  "ringblast": {
   "rev0": "cuts3+hb176+grid",
   "rev1": "cuts3+hb176+grid"
- },
- "rockettrail": {
-  "rev0": "cuts3+hb144+flashcode+view64",
-  "rev1": "cuts3+hb144+flashcode+view64"
  },
  "rolfrg": {
   "rev0": "defaults",
@@ -671,10 +551,6 @@
   "rev0": "cuts1",
   "rev1": "cuts1"
  },
- "shiny": {
-  "rev0": "cuts3+hb208+flashcode+grid",
-  "rev1": "cuts3+hb208+flashcode+grid"
- },
  "skyfloor": {
   "rev0": "cuts1+hb128",
   "rev1": "cuts1+hb128"
@@ -688,7 +564,7 @@
   "rev1": "cuts3+hb256+flashcode+grid"
  },
  "slalom": {
-  "rev0": "defaults",
+  "rev0": "cuts1",
   "rev1": "defaults"
  },
  "slanes": {
@@ -698,10 +574,6 @@
  "slashes": {
   "rev0": "cuts1+grid",
   "rev1": "cuts1+grid"
- },
- "slimestretcher": {
-  "rev0": "defaults",
-  "rev1": "defaults"
  },
  "smilyangry": {
   "rev0": "cuts1",
@@ -735,10 +607,6 @@
   "rev0": "cuts1",
   "rev1": "cuts1"
  },
- "stareater": {
-  "rev0": "cuts3+hb32+flashcode+view72",
-  "rev1": "cuts3+hb32+flashcode+view72"
- },
  "stompshelter": {
   "rev0": "cuts3+hb64+flashcode",
   "rev1": "cuts3+hb64+flashcode"
@@ -771,10 +639,6 @@
   "rev0": "cuts1",
   "rev1": "cuts1"
  },
- "tapej": {
-  "rev0": "cuts1+hb192",
-  "rev1": "cuts1+hb192"
- },
  "tappump": {
   "rev0": "cuts1",
   "rev1": "cuts1"
@@ -802,10 +666,6 @@
  "timbertest": {
   "rev0": "cuts1",
   "rev1": "cuts1"
- },
- "tlanes": {
-  "rev0": "cuts3+hb256+grid",
-  "rev1": "cuts3+hb256+grid"
  },
  "tonguehunter": {
   "rev0": "cuts1",
@@ -851,10 +711,6 @@
   "rev0": "cuts1",
   "rev1": "cuts1"
  },
- "twofaced": {
-  "rev0": "cuts1+hb80",
-  "rev1": "cuts1+hb80"
- },
  "twolane": {
   "rev0": "defaults",
   "rev1": "defaults"
@@ -866,14 +722,6 @@
  "unctrl": {
   "rev0": "cuts1+hb192+grid",
   "rev1": "cuts1+hb192+grid"
- },
- "up1way": {
-  "rev0": "cuts3+hb96",
-  "rev1": "cuts3+hb96"
- },
- "updownpress": {
-  "rev0": "cuts3+hb256+grid",
-  "rev1": "cuts3+hb256+grid"
  },
  "vbomb": {
   "rev0": "cuts1",

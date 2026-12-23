@@ -442,9 +442,14 @@ def ram_overflow(log):
 # flash, which saves a little flash and costs 10-50 % of the frame rate in
 # call-heavy games. (Set here, not in build.extra_flags, so the LTO link's
 # code generation gets it too.)
+# -fno-inline-functions-called-once: with LTO, a game's helpers called once
+# are inlined into its update(), and each brings its own 269-byte Collision
+# temporaries into one stack frame: 4 KB and more, past the 2 KB stack into the
+# statics. Same speed, a little less flash.
 COMPILER_FLAGS = ("compiler.extra_flags=-march={build.march} -mabi={build.mabi} "
                   "-msmall-data-limit=8 -fmessage-length=0 -fsigned-char "
-                  "-ffunction-sections -fdata-sections -fno-common")
+                  "-ffunction-sections -fdata-sections -fno-common "
+                  "-fno-inline-functions-called-once")
 
 _slot = threading.local()
 _peak_lock = threading.Lock()
@@ -483,15 +488,29 @@ DEFAULT_EMU = [shutil.which("chg_headless") or "",
                str(ROOT.parent / "chgame_emulator" / "build" / "chg_headless.exe"),
                str(ROOT.parent / "chgame_emulator" / "build" / "chg_headless")]
 STACK_MARK = 0xA5C3E1F7
+STACK_REACHED = -1         # measure_stack(): the stack reached the statics
 EMULATOR = None            # set by main()
 
 
-def measure_stack(binf, board, ram):
+def ebss_of(mapf, ram):
+    """Where the statics end: _ebss from the build's linker map (the RAM
+    size alone misses the sections' alignment)."""
+    try:
+        m = re.search(r"0x([0-9a-f]+)\s+PROVIDE \(_ebss = \.\)",
+                      Path(mapf).read_text(encoding="utf-8", errors="replace"))
+        if m:
+            return int(m.group(1), 16)
+    except OSError:
+        pass
+    return (0x20000010 + int(ram) + 3) & ~3
+
+
+def measure_stack(binf, board, ram, mapf=None):
     """Plays a build in the emulator for 12 s and returns the most stack it
-    used (bytes), or None."""
+    used (bytes), STACK_REACHED, or None."""
     if not EMULATOR:
         return None
-    ebss = (0x20000010 + ram + 3) & ~3
+    ebss = ebss_of(mapf, ram) if mapf else (0x20000010 + int(ram) + 3) & ~3
     n = (0x20005000 - ebss) // 4
     cmd = [EMULATOR, str(binf), "12", os.devnull, "--board", board, "--no-bootloader",
            "--press", "a@1:0.2", "--press", "a@3:2", "--press", "a@6:0.5",
@@ -503,19 +522,17 @@ def measure_stack(binf, board, ram):
         return None
     words = [(int(l.split()[1], 16), int(l.split()[2])) for l in p.stdout.splitlines()
              if l.startswith("mem ")]
-    # the deepest write: the lowest written word above the lowest run of
-    # 8 or more markers (the statics end where the markers begin)
-    run, low = 0, None
-    for a, v in words:
-        if v == STACK_MARK:
-            run += 1
-        else:
-            if run >= 8:
-                low = a
-                break
-            run = 0
+    # The deepest write: the lowest word that lost its marker. (A big stack
+    # frame can be written only here and there, so a run of intact markers
+    # above the deepest write does not mean the stack ends there.) If the
+    # very first word lost it, the stack reached the statics: then it is
+    # reported as reaching past them, so the build is short.
+    words = [(a, v) for a, v in words if a < 0x20005000]
+    low = next((a for a, v in words if v != STACK_MARK), None)
     if low is None:
-        return 0x20005000 - ebss + 4  # no marker run left: it reached the statics
+        return None
+    if low <= ebss + 4:
+        return STACK_REACHED  # how deep it would have gone is not known
     return 0x20005000 - low
 
 
@@ -575,12 +592,19 @@ def build(cli, game, board, extra_flags):
         res["hbLimit"] = dict(defines).get("MAX_HIT_BOX_COUNT", HB_DEFAULT)
         short = 0
         if res["status"] == "ok":
-            st = measure_stack(OUT / "bin" / board / f"{game['id']}.bin", board, res["ram"])
-            if st is not None:
-                res["stack"] = st
-                with _peak_lock:
-                    game["stackPeak"] = max(game.get("stackPeak") or 0, st)
-            short = stack_short(game, res["ram"], st)
+            st = measure_stack(OUT / "bin" / board / f"{game['id']}.bin", board, res["ram"],
+                               res.get("map"))
+            if st == STACK_REACHED:
+                # it overran into the statics: not known by how much, so ask
+                # for a step more room (the next plans save more)
+                res["stack"] = "overran"
+                short = STACK_MARGIN + 256
+            else:
+                if st is not None:
+                    res["stack"] = st
+                    with _peak_lock:
+                        game["stackPeak"] = max(game.get("stackPeak") or 0, st)
+                short = stack_short(game, res["ram"], st)
             if not short:
                 return res
             res["status"] = "failed"
@@ -656,6 +680,7 @@ def build_once(cli, game, board, extra_flags, tier_defines):
         dst = OUT / "bin" / board / f"{game['id']}.bin"
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(binf, dst)
+        res["map"] = str(bpath / "cglpchgame.ino.map")
     return res, log
 
 

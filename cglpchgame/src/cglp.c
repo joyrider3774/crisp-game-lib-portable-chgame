@@ -29,9 +29,9 @@ extern PlaydateAPI *pd;
 // cache on the CH32X035).
 // (with the soft float, the "core" group: only CGLP_FLASH_CODE moves them
 // to flash)
-#if defined(__riscv) && !defined(CGLP_FLASH_CODE)
+#if defined(__riscv) && !defined(CGLP_FLASH_CODE) && !defined(CGLP_FLASH_COLL)
 #define CGLP_RAMFUNC(name) \
-  __attribute__((section(".gnu.linkonce.r.app." #name), noinline))
+  __attribute__((section(".gnu.linkonce.r.app." #name), noinline, aligned(4)))
 #else
 #define CGLP_RAMFUNC(name)
 #endif
@@ -145,6 +145,7 @@ static inline __attribute__((always_inline)) void testHitBox(
   int ox = x - hb->x;
   int oy = y - hb->y;
   if (-w < ox && ox < hb->w && -h < oy && oy < hb->h) {
+    CGLP_COUNT(1, 1);
     if (hb->rectIndex >= 0) {
       cl->isColliding.rect[hb->rectIndex] = true;
     }
@@ -1236,7 +1237,6 @@ void initGame() {
 EMSCRIPTEN_KEEPALIVE
 void updateFrame() {
 #ifdef CGLP_COUNTERS
-  if (cglpCounters[0] > cglpCounters[1]) cglpCounters[1] = cglpCounters[0];
   cglpCounters[0] = 0;
   cglpCounters[3]++;
 #endif

@@ -21,7 +21,7 @@
 // (CGLP_FLOAT_FLASH_FN) is called less and stays in flash.
 #if defined(__riscv) && !defined(CGLP_FLASH_CODE)
 #define CGLP_FLOAT_FN(name) \
-  __attribute__((section(".gnu.linkonce.r.app." #name), used, noinline))
+  __attribute__((section(".gnu.linkonce.r.app." #name), used, noinline, aligned(4)))
 #else
 #define CGLP_FLOAT_FN(name) __attribute__((used, noinline))
 #endif

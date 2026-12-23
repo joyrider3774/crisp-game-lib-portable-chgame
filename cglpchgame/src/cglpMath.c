@@ -16,9 +16,9 @@
 
 // (with the soft float, the "core" group: only CGLP_FLASH_CODE moves them
 // to flash)
-#if defined(__riscv) && !defined(CGLP_FLASH_CODE)
+#if defined(__riscv) && !defined(CGLP_FLASH_CODE) && !defined(CGLP_FLASH_FLOOR)
 #define CGLP_MATH_RAMFUNC(name) \
-  __attribute__((section(".gnu.linkonce.r.app." #name), noinline))
+  __attribute__((section(".gnu.linkonce.r.app." #name), noinline, aligned(4)))
 #else
 #define CGLP_MATH_RAMFUNC(name)
 #endif

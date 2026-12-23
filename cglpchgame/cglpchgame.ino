@@ -28,7 +28,7 @@ extern "C" {
 #if defined(CGLP_FLASH_CODE) || defined(CGLP_FLASH_DRAW)
 #define CGLP_HOT(name) __attribute__((noinline))
 #else
-#define CGLP_HOT(name) RAMFUNC(name)
+#define CGLP_HOT(name) RAMFUNC(name) __attribute__((aligned(4)))
 #endif
 
 // ---------------------------------------------------------------- view

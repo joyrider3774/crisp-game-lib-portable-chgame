@@ -44,6 +44,14 @@
 #define hypot hypotf
 #endif
 
+#ifdef CGLP_KEEP_COLLISIONS
+// For the few games that keep a pointer into a drawing call's returned
+// Collision past the statement (bool *c = character(...).isColliding...),
+// which C does not allow: optimizations that rely on that (reads from the
+// dead temporary may then come back empty) are switched off for them.
+#pragma GCC optimize(CGLP_KEEP_COLLISIONS)
+#endif
+
 // One game per binary: the menu (index 0) and the game.
 #define MAX_GAME_COUNT 2
 
