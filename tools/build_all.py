@@ -147,7 +147,7 @@ def controls(game):
     if not out:
         out.append({"control": "A / B", "action": "Play"})
     out += [{"control": "SELECT", "action": "Sound on/off"},
-            {"control": "START (hold 3 s)", "action": "Back to the game menu"}]
+            {"control": "START", "action": "Back to the game menu"}]
     return out
 
 

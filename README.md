@@ -35,7 +35,7 @@ cart of its own.
 |---|---|
 | D-pad, A, B | as in the game (most games: any button) |
 | SELECT | sound on/off (remembered) |
-| START, held 3 s | back to the SD game menu |
+| START | back to the SD game menu |
 
 Games that use the mouse show a cursor that the D-pad moves. Each game keeps
 its hi-score in flash.

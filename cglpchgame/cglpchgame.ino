@@ -7,7 +7,7 @@
 // through the CHGame library's audio engine, and the hi-score in flash.
 //
 // Controls: D-pad, A, B as in the game. SELECT: sound on/off.
-// START held 3 s: back to the SD game menu.
+// START: back to the SD game menu (at once: crisp games never use it).
 // Games that use the mouse: the D-pad moves a cursor.
 #include <CHGame.h>
 
@@ -296,6 +296,7 @@ static void paintStack() {
 void setup() {
   paintStack();
   chgame.boot();
+  chgame.startExits = false;  // START goes back at once (loop), not after 3 s
   gfx_begin(GFX_DIV2, GFX_12BPP);
   save::load(SAVE_MAGIC, SAVE_VERSION, saveData);
   audio::begin(effects, SOUND_EFFECT_TYPE_COUNT, saveData.soundOn != 0);
@@ -311,6 +312,17 @@ void loop() {
   if (!chgame.nextFrame()) return;
   chgame.pollButtons();
   if (chgame.justPressedMask()) entropy = entropy * 31 + micros();
+
+  if (chgame.justPressed(START_BUTTON)) {
+    // Back to the game menu, but not before a new hi-score is in flash,
+    // and with the buzzer silent: a tone still sounding would carry on
+    // over the menu.
+    audio::stopMusic();
+    audio::setOn(false);  // stops the tone and leaves the buzzer's pin low
+    gfx_wait();
+    if (saveDirty) save::store(SAVE_MAGIC, SAVE_VERSION, saveData);
+    chgame.exitToMenu();
+  }
 
   if (chgame.justPressed(SELECT_BUTTON)) {
     toggleSound();
