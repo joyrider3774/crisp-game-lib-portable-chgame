@@ -119,6 +119,28 @@ static inline __attribute__((always_inline)) int clz64(uint64_t v) {
   return n;
 }
 
+// 64-bit shifts by a variable count (0..63) in 32-bit halves: the compiler
+// would call libgcc's __ashldi3 / __lshrdi3 / __ashrdi3, in flash.
+static inline __attribute__((always_inline)) uint64_t shl64(uint64_t v, int n) {
+  uint32_t lo = (uint32_t)v, hi = (uint32_t)(v >> 32);
+  if (n >= 32) return (uint64_t)(lo << (n - 32)) << 32;
+  if (n == 0) return v;
+  return ((uint64_t)((hi << n) | (lo >> (32 - n))) << 32) | (uint32_t)(lo << n);
+}
+static inline __attribute__((always_inline)) uint64_t shr64(uint64_t v, int n) {
+  uint32_t lo = (uint32_t)v, hi = (uint32_t)(v >> 32);
+  if (n >= 32) return hi >> (n - 32);
+  if (n == 0) return v;
+  return ((uint64_t)(hi >> n) << 32) | ((lo >> n) | (hi << (32 - n)));
+}
+static inline __attribute__((always_inline)) int64_t sar64(int64_t v, int n) {
+  uint32_t lo = (uint32_t)v;
+  int32_t hi = (int32_t)((uint64_t)v >> 32);
+  if (n >= 32) return (int64_t)(hi >> (n - 32));
+  if (n == 0) return v;
+  return (int64_t)(((uint64_t)(uint32_t)(hi >> n) << 32) | ((lo >> n) | ((uint32_t)hi << (32 - n))));
+}
+
 // A fixed-point value (frac fraction bits) as a float, rounded to nearest even.
 static float fixedToFloat(int64_t v, int frac) {
   FloatBits r;
@@ -127,7 +149,7 @@ static float fixedToFloat(int64_t v, int frac) {
   uint64_t a = (uint64_t)v;
   if (v < 0) { sign = 0x80000000u; a = 0 - a; }
   int lz = clz64(a);
-  a <<= lz;  // leading 1 at bit 63
+  a = shl64(a, lz);  // leading 1 at bit 63
   int e = 63 - lz - frac + 127;
   uint32_t m = (uint32_t)(a >> 40);  // 24 bits
   uint64_t rest = a & 0xFFFFFFFFFFull;
@@ -158,17 +180,17 @@ static float cglpSinCos(float x, int wantCos) {
   int F = e >= 0 ? 61 - e : 62;
   uint64_t m = (v.u & 0x007FFFFFu) | 0x00800000u;
   int sh = e - 23 + F;
-  int64_t X = (int64_t)(sh >= 0 ? m << sh : m >> -sh);
+  int64_t X = (int64_t)(sh >= 0 ? shl64(m, sh) : shr64(m, -sh));
   if (v.u >> 31) X = -X;
   // k = the nearest whole number of quarter turns, r = x - k * pi/2
   int k = cglpFloorInt(x * 0.636619772f + 0.5f);
   uint32_t uk = (uint32_t)(k < 0 ? -k : k);
   int drop = 62 - F;
-  uint64_t p = PIO2_Q62 >> drop;  // pi/2 with F fraction bits
+  uint64_t p = shr64(PIO2_Q62, drop);  // pi/2 with F fraction bits
   uint64_t kp = (uint64_t)uk * (uint32_t)p + ((uint64_t)(uk * (uint32_t)(p >> 32)) << 32);
-  if (drop) kp += ((uint64_t)uk * (uint32_t)(PIO2_Q62 & ((1ull << drop) - 1))) >> drop;
+  if (drop) kp += shr64((uint64_t)uk * (uint32_t)(PIO2_Q62 & (shl64(1, drop) - 1)), drop);
   int64_t rF = k < 0 ? X + (int64_t)kp : X - (int64_t)kp;
-  int32_t r = (int32_t)(rF >> (F - 31));  // Q.31
+  int32_t r = (int32_t)sar64(rF, F - 31);  // Q.31
   int32_t z = mulq31(r, r);
   int q = (k + wantCos) & 3;  // cos(x) = sin(x + pi/2)
   if (q & 1) {

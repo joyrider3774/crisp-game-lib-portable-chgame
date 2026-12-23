@@ -262,12 +262,16 @@ static void addRect(bool isAlignCenter, float x, float y, float w, float h,
     y += h;
     h = -h;
   }  
+  if (color == TRANSPARENT && !hasCollision) {
+    return;
+  }
+  int ix = cglpFloorInt(x), iy = cglpFloorInt(y);  // (once, for both below)
   if (hasCollision) {
     HitBox hb;
     hb.rectIndex = color;
     hb.textIndex = hb.characterIndex = -1;
-    hb.x = (int16_t)cglpFloorInt(x);
-    hb.y = (int16_t)cglpFloorInt(y);
+    hb.x = (int16_t)ix;
+    hb.y = (int16_t)iy;
     hb.w = (int16_t)cglpFloorInt(w);
     hb.h = (int16_t)cglpFloorInt(h);
     checkHitBoxes(hitCollision, &hb, drawingHitBoxesStart);
@@ -284,7 +288,6 @@ static void addRect(bool isAlignCenter, float x, float y, float w, float h,
   // entirely outside it is left out here, in whole pixels (the original
   // clipped in floats first). As before, a rectangle less than a pixel wide
   // or high inside the view is not drawn.
-  int ix = cglpFloorInt(x), iy = cglpFloorInt(y);
   if (ix >= viewSizeX || iy >= viewSizeY) {
     return;
   }
@@ -363,7 +366,11 @@ static void drawLine(float x, float y, float ox, float oy,
   }
   ox /= (rn - 1);
   oy /= (rn - 1);
-  for (int i = 0; i < rn; i++) {
+  // CHGame port: rn is a whole number (3..99), so the count is an int: the
+  // original's int-to-float compare cost a soft-float conversion and
+  // compare every square.
+  int rni = (int)rn;
+  for (int i = 0; i < rni; i++) {
     addRect(true, x, y, thickness, thickness, hitCollision);
     x += ox;
     y += oy;

@@ -136,8 +136,8 @@
   "rev1": "cuts3+hb144+grid"
  },
  "dango": {
-  "rev0": "defaults",
-  "rev1": "defaults"
+  "rev0": "cuts1",
+  "rev1": "cuts1"
  },
  "darkcave": {
   "rev0": "defaults",
@@ -176,8 +176,8 @@
   "rev0": "defaults"
  },
  "embattled": {
-  "rev0": "cuts1+hb128",
-  "rev1": "cuts1+hb128"
+  "rev0": "cuts1+hb96",
+  "rev1": "cuts1+hb96"
  },
  "fallbounce": {
   "rev0": "defaults",
@@ -197,11 +197,11 @@
  },
  "flipo": {
   "rev0": "cuts3+hb224+flashcode+view96+grid",
-  "rev1": "cuts3+hb224+flashcode+grid"
+  "rev1": "cuts3+hb224+flashcode+view96+grid"
  },
  "floater": {
-  "rev0": "defaults",
-  "rev1": "defaults"
+  "rev0": "cuts1",
+  "rev1": "cuts1"
  },
  "forfour": {
   "rev0": "cuts1",
@@ -304,8 +304,8 @@
   "rev1": "defaults"
  },
  "jumpon": {
-  "rev0": "cuts1+hb192",
-  "rev1": "cuts1+hb192"
+  "rev0": "cuts1+hb160",
+  "rev1": "cuts1+hb160"
  },
  "kelpclimber": {
   "rev0": "defaults",
@@ -332,12 +332,12 @@
   "rev1": "defaults"
  },
  "liftup": {
-  "rev0": "cuts1",
-  "rev1": "cuts1"
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
  },
  "lineb": {
-  "rev0": "cuts1+grid",
-  "rev1": "cuts1+grid"
+  "rev0": "cuts3+hb256+grid",
+  "rev1": "cuts3+hb256+grid"
  },
  "lland": {
   "rev0": "defaults",
@@ -484,8 +484,8 @@
   "rev1": "cuts1"
  },
  "refbals": {
-  "rev0": "defaults",
-  "rev1": "defaults"
+  "rev0": "cuts1",
+  "rev1": "cuts1"
  },
  "reflector": {
   "rev0": "cuts1+hb192",
@@ -540,8 +540,8 @@
   "rev1": "cuts3+hb256+grid"
  },
  "scaffold": {
-  "rev0": "cuts1+hb128",
-  "rev1": "cuts1+hb128"
+  "rev0": "cuts1+hb96",
+  "rev1": "cuts1+hb96"
  },
  "scrambird": {
   "rev0": "cuts3+hb96+flashdraw",
@@ -604,8 +604,8 @@
   "rev1": "cuts3+hb192+flashcode+view80+grid"
  },
  "squarebar": {
-  "rev0": "cuts1",
-  "rev1": "cuts1"
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
  },
  "stompshelter": {
   "rev0": "cuts3+hb64+flashcode",
@@ -684,8 +684,8 @@
   "rev1": "cuts3+hb64+flashcode+view88"
  },
  "ttfence": {
-  "rev0": "defaults",
-  "rev1": "defaults"
+  "rev0": "cuts1",
+  "rev1": "cuts1"
  },
  "turbotunnel": {
   "rev0": "cuts3+hb240+flashdraw+grid",
@@ -724,8 +724,8 @@
   "rev1": "cuts1+hb192+grid"
  },
  "vbomb": {
-  "rev0": "cuts1",
-  "rev1": "cuts1"
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
  },
  "vhwalls": {
   "rev0": "cuts1",
@@ -740,8 +740,8 @@
   "rev1": "cuts1+hb192"
  },
  "windowwasher": {
-  "rev0": "defaults",
-  "rev1": "defaults"
+  "rev0": "cuts1",
+  "rev1": "cuts1"
  },
  "windpower": {
   "rev0": "defaults",

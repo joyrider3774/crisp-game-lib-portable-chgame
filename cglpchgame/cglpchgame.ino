@@ -64,7 +64,53 @@ static inline int32_t toFx(float v) { return (int32_t)(v * scaleFxF); }
 static inline int toScreenX(float x) { return offX + (toFx(x) >> 16); }
 static inline int toScreenY(float y) { return offY + (toFx(y) >> 16); }
 
+// ---------------------------------------------------------------- overlap
+//
+// The last frame goes to the panel top to bottom while the next one is made
+// (gfx_flushAsync), and a row the flush has converted is free to draw into
+// again (gfx_flushRow). So the game does not wait for the whole flush
+// before its frame: drawing waits only for the rows it draws in, and the
+// view's clear is put off to then, band by band from the top. The game's
+// update runs while the flush is still going, and the frame comes out the
+// same. Rows 0..readyTo-1 are free and (if the frame cleared the view)
+// cleared: drawing above readyTo costs one compare.
+static int readyTo = GFX_H;
+static bool clearPending;
+static uint8_t clearColor;
+
+// Clears the view's part of rows y0..y1-1.
+static void clearBand(int y0, int y1) {
+  if (y0 < offY) y0 = offY;
+  if (y1 > offY + viewPxH) y1 = offY + viewPxH;
+  if (y1 > y0) gfx_fillRect(offX, y0, viewPxW, y1 - y0, clearColor);
+}
+
+// Waits until the flush has converted rows ..y1-1, then clears every row
+// it has freed that is still to be cleared.
+static __attribute__((noinline)) void readyRows(int y1) {
+  int fr;
+  while ((fr = gfx_flushRow()) < y1) { }
+  if (clearPending) clearBand(readyTo, fr);
+  readyTo = fr;
+}
+
+// Rows ..y1-1 (screen) are about to be drawn in.
+static inline void useRows(int y1) {
+  if (y1 > readyTo) readyRows(y1 < GFX_H ? y1 : GFX_H);
+}
+
+static void flushFrame() {
+  readyRows(GFX_H);  // the rows nothing was drawn in are cleared too
+  gfx_flushAsync();
+  readyTo = 0;
+  clearPending = false;
+}
+
+// Before what uses the whole framebuffer, the palette or the SPI bus.
+static void waitFrame() { gfx_wait(); }
+
 extern "C" void md_initView(int w, int h) {
+  waitFrame();
   viewW = w;
   viewH = h;
   float sx = (float)CGLP_VIEW_MAX / w, sy = (float)CGLP_VIEW_MAX / h;
@@ -86,6 +132,7 @@ extern "C" void md_initView(int w, int h) {
 }
 
 extern "C" void md_setColors(const unsigned char rgb[][3], int count) {
+  waitFrame();  // the last frame goes out in its own colours
   for (int i = 0; i < count && i < 15; i++) {
     gfx_setPaletteEntry(i, gfx_rgb(rgb[i][0], rgb[i][1], rgb[i][2]));
   }
@@ -93,8 +140,8 @@ extern "C" void md_setColors(const unsigned char rgb[][3], int count) {
 
 extern "C" void md_clearScreen(unsigned char r, unsigned char g,
                                unsigned char b) {
+  waitFrame();
   gfx_setPaletteEntry(BORDER, gfx_rgb(r, g, b));
-  gfx_wait();
   // The whole panel, straight to the glass. In 12 bpp a fill only comes
   // out even when every nibble is the same, so the border is a grey.
   uint16_t grey = (uint16_t)(((r + g + b) / 3) >> 4);
@@ -108,10 +155,15 @@ extern "C" void md_clearScreen(unsigned char r, unsigned char g,
   gfx_resetClip();
   gfx_clear(BORDER);
   gfx_setClip(offX, offY, viewPxW, viewPxH);
+  readyTo = GFX_H;  // all of it, new
+  clearPending = false;
 }
 
 extern "C" void md_clearView(int colorIndex) {
-  gfx_fillRect(offX, offY, viewPxW, viewPxH, (uint8_t)colorIndex);
+  // Put off (see useRows) for the rows the flush still needs.
+  clearColor = (uint8_t)colorIndex;
+  clearPending = true;
+  clearBand(offY, readyTo);
 }
 
 extern "C" void md_drawRect(float x, float y, float w, float h,
@@ -121,6 +173,7 @@ extern "C" void md_drawRect(float x, float y, float w, float h,
     int x1 = offX + cglpFloorInt(x + w), y1 = offY + cglpFloorInt(y + h);
     if (x1 <= x0) x1 = x0 + 1;
     if (y1 <= y0) y1 = y0 + 1;
+    useRows(y1);
     gfx_fillRect(x0, y0, x1 - x0, y1 - y0, (uint8_t)colorIndex);
     return;
   }
@@ -129,6 +182,7 @@ extern "C" void md_drawRect(float x, float y, float w, float h,
   int x1 = offX + ((fx + toFx(w)) >> 16), y1 = offY + ((fy + toFx(h)) >> 16);
   if (x1 <= x0) x1 = x0 + 1;
   if (y1 <= y0) y1 = y0 + 1;
+  useRows(y1);
   gfx_fillRect(x0, y0, x1 - x0, y1 - y0, (uint8_t)colorIndex);
 }
 
@@ -142,6 +196,7 @@ CGLP_HOT(md_drawCharacter) void md_drawCharacter(
     const uint8_t grid[CHARACTER_HEIGHT][MD_GRID_STRIDE], float x, float y) {
   if (unitScale) {
     int bx = offX + cglpFloorInt(x), by = offY + cglpFloorInt(y);
+    useRows(by + CHARACTER_HEIGHT);
     if (bx >= offX && by >= offY && bx + CHARACTER_WIDTH <= offX + viewPxW &&
         by + CHARACTER_HEIGHT <= offY + viewPxH) {
       // All of it in the view: straight into the framebuffer.
@@ -171,6 +226,7 @@ CGLP_HOT(md_drawCharacter) void md_drawCharacter(
   int ex[CHARACTER_WIDTH + 1], ey[CHARACTER_HEIGHT + 1];
   for (int i = 0; i <= CHARACTER_WIDTH; i++) ex[i] = offX + ((fx + i * scaleFx) >> 16);
   for (int i = 0; i <= CHARACTER_HEIGHT; i++) ey[i] = offY + ((fy + i * scaleFx) >> 16);
+  useRows(ey[CHARACTER_HEIGHT]);
   for (int yy = 0; yy < CHARACTER_HEIGHT; yy++) {
     int h = ey[yy + 1] - ey[yy];
     if (h <= 0) continue;
@@ -188,6 +244,9 @@ extern "C" void md_consoleLog(char *msg) { (void)msg; }
 
 static uint32_t entropy;
 extern "C" uint32_t md_randomSeed(void) {
+#ifdef CGLP_FIXED_SEED  // for timing comparisons: the same game every run
+  return CGLP_FIXED_SEED;
+#endif
   return micros() ^ (entropy * 2654435761u);
 }
 
@@ -260,6 +319,7 @@ static float mouseX, mouseY;  // in view units
 
 static void drawCursor() {
   int cx = toScreenX(mouseX), cy = toScreenY(mouseY);
+  useRows(cy + 4);
   gfx_fillRect(cx - 3, cy, 7, 1, BLACK);
   gfx_fillRect(cx, cy - 3, 1, 7, BLACK);
   gfx_pixel(cx, cy, RED);
@@ -276,6 +336,7 @@ static void drawFps() {
     fpsFrames = 0;
     fpsLast = now;
   }
+  useRows(offY + 6);
   gfx_fillRect(offX, offY, 12, 6, BLACK);
   text35(offX, offY, intToChar(fpsShown), RED);
 }
@@ -319,7 +380,7 @@ void loop() {
     // over the menu.
     audio::stopMusic();
     audio::setOn(false);  // stops the tone and leaves the buzzer's pin low
-    gfx_wait();
+    waitFrame();
     if (saveDirty) save::store(SAVE_MAGIC, SAVE_VERSION, saveData);
     chgame.exitToMenu();
   }
@@ -347,12 +408,20 @@ void loop() {
                  chgame.pressed(A_BUTTON));
   audio::update();
 
-  gfx_wait();  // the last frame has gone out: the framebuffer is ours
-  if (saveDirty) saveDirty = !save::store(SAVE_MAGIC, SAVE_VERSION, saveData);
+  // No wait for the last frame here: drawing waits for its own rows
+  // (useRows). Flash is written only with the bus quiet.
+  if (saveDirty) {
+    waitFrame();
+    saveDirty = !save::store(SAVE_MAGIC, SAVE_VERSION, saveData);
+  }
+#ifdef CGLP_NO_OVERLAP
+  gfx_wait();  // the old way, for comparison: the whole flush first
+  readyTo = GFX_H;
+#endif
   updateFrame();
   if (usesMouse && !isInGameOver) drawCursor();
 #ifdef CGLP_SHOW_FPS
   drawFps();
 #endif
-  gfx_flushAsync();
+  flushFrame();
 }
