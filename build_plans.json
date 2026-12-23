@@ -1,0 +1,922 @@
+{
+ "accelb": {
+  "rev0": "cuts3+hb208+flashcode+view96+grid",
+  "rev1": "cuts3+hb208+flashcode+view96+grid"
+ },
+ "aeralbar": {
+  "rev1": "cuts1",
+  "rev0": "cuts1"
+ },
+ "antlion": {
+  "rev0": "cuts3+hb176+grid",
+  "rev1": "cuts3+hb176+grid"
+ },
+ "arcfire": {
+  "rev0": "cuts3+hb256+grid",
+  "rev1": "cuts3+hb256+grid"
+ },
+ "attackchain": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "balance": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "balloon": {
+  "rev0": "cuts3+hb32+flashcode",
+  "rev1": "cuts3+hb32+flashcode"
+ },
+ "ballsbombs": {
+  "rev0": "cuts1+hb128",
+  "rev1": "cuts1+hb128"
+ },
+ "balltour": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "bamboo": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "bargehop": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "baroll": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "baserunnerdash": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "bblast": {
+  "rev0": "cuts3+hb32+flashdraw",
+  "rev1": "cuts3+hb32+flashdraw"
+ },
+ "bcannon": {
+  "rev0": "cuts3+hb288+flashcode+view96+grid",
+  "rev1": "cuts3+hb288+flashcode+view96+grid"
+ },
+ "bladedancer": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "blastbuoy": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "blockstacker": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "bmath": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "boarding": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "bolathread": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "bombup": {
+  "rev0": "cuts3+hb176+grid",
+  "rev1": "cuts3+hb176+grid"
+ },
+ "borecomet": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "bottop": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "breedc": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "bridgecross": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "bsfish": {
+  "rev0": "cuts3+hb256+grid",
+  "rev1": "cuts3+hb256+grid"
+ },
+ "bwalls": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "cardq": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "castn": {
+  "rev0": "cuts3+hb256+flashcode+grid",
+  "rev1": "cuts3+hb256+flashcode+grid"
+ },
+ "catapult": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "catep": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "chargebeam": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "cleaner": {
+  "rev0": "cuts3+hb208+flashcode+view96+grid",
+  "rev1": "cuts3+hb208+flashcode+view96+grid"
+ },
+ "cleanrobo": {
+  "rev0": "defaults+grid",
+  "rev1": "defaults+grid"
+ },
+ "clockturret": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "cnodes": {
+  "rev0": "cuts3+hb368+flashcode+view96+grid",
+  "rev1": "cuts3+hb368+flashcode+view96+grid"
+ },
+ "colorroll": {
+  "rev0": "cuts1+hb160",
+  "rev1": "cuts1+hb160"
+ },
+ "count": {
+  "rev0": "cuts1+hb128",
+  "rev1": "cuts1+hb128"
+ },
+ "counterb": {
+  "rev0": "cuts3+hb240+grid",
+  "rev1": "cuts3+hb240+grid"
+ },
+ "crossline": {
+  "rev0": "cuts3+hb208+flashcode+view80+grid",
+  "rev1": "cuts3+hb208+flashcode+view80+grid"
+ },
+ "ctower": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "cuecrumb": {
+  "rev0": "cuts3+hb32+flashdraw",
+  "rev1": "cuts3+hb32+flashdraw"
+ },
+ "cywall": {
+  "rev0": "cuts3+hb144+grid",
+  "rev1": "cuts3+hb144+grid"
+ },
+ "dango": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "darkcave": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "darksort": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "descents": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "dfight": {
+  "rev0": "cuts3+hb256+grid",
+  "rev1": "cuts3+hb256+grid"
+ },
+ "divarr": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "dlaser": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "dmissile": {
+  "rev0": "cuts3+hb352+flashcode+grid",
+  "rev1": "cuts3+hb352+flashcode+grid"
+ },
+ "doshin": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "earock": {
+  "rev0": "cuts1+hb192+grid",
+  "rev1": "cuts1+hb192+grid"
+ },
+ "echobridge": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "elastichero": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "embattled": {
+  "rev0": "cuts1+hb128",
+  "rev1": "cuts1+hb128"
+ },
+ "fallbounce": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "findastar": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "fishgrill": {
+  "rev0": "cuts3+hb320+grid",
+  "rev1": "cuts3+hb320+grid"
+ },
+ "flipbomb": {
+  "rev0": "cuts3+hb80+flashcode",
+  "rev1": "cuts3+hb80+flashcode"
+ },
+ "flipo": {
+  "rev0": "cuts3+hb224+flashcode+view96+grid",
+  "rev1": "cuts3+hb224+flashcode+view96+grid"
+ },
+ "floater": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "floors5": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "footlaser": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "forfour": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "fracave": {
+  "rev0": "cuts3+hb304+flashcode+grid",
+  "rev1": "cuts3+hb304+flashcode+grid"
+ },
+ "fromtwosides": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "futurewake": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "geocent": {
+  "rev0": "cuts3+hb224+flashcode+grid",
+  "rev1": "cuts3+hb224+flashcode+grid"
+ },
+ "geoerase": {
+  "rev0": "cuts3+hb224+flashcode+view88+grid",
+  "rev1": "cuts3+hb224+flashcode+view96+grid"
+ },
+ "geyserhop": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "ghosthop": {
+  "rev0": "cuts1+hb160",
+  "rev1": "cuts1+hb160"
+ },
+ "gloop": {
+  "rev0": "cuts1+grid",
+  "rev1": "cuts1+grid"
+ },
+ "golfme": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "gpress": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "grapplingh": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "graveler": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "gravitybubble": {
+  "rev0": "cuts1+hb96",
+  "rev1": "cuts1+hb96"
+ },
+ "gravitydrift": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "gravitywell": {
+  "rev0": "cuts3+hb256+grid",
+  "rev1": "cuts3+hb256+grid"
+ },
+ "grenadier": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "growth": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "hexmin": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "hitblowup": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "hoardspout": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "hoppinhazards": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "hyperlaser": {
+  "rev0": "cuts3+hb304+flashcode+view96+grid",
+  "rev1": "cuts3+hb304+flashcode+view96+grid"
+ },
+ "inkinh": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "interspace": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "intow": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "invincibleman": {
+  "rev0": "cuts3+hb400+flashcode+view96+grid",
+  "rev1": "cuts3+hb400+flashcode+view96+grid"
+ },
+ "islash": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "jetstream": {
+  "rev0": "cuts3+hb256+flashcode+view96+grid",
+  "rev1": "cuts3+hb256+flashcode+view96+grid"
+ },
+ "jujump": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "jumpon": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "kelpclimber": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "kite": {
+  "rev0": "cuts3+hb320+flashcode+grid",
+  "rev1": "cuts3+hb320+flashcode+grid"
+ },
+ "kitemaster": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "knightvspawns": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "ladderdrop": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "laserfortress": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "levitation": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "liedown": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "liftup": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "lightdark": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "lineb": {
+  "rev0": "cuts1+grid",
+  "rev1": "cuts1+grid"
+ },
+ "lland": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "magneticpendulum": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "makemaze": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "marusansi": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "meteoplanet": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "mfield": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "microbialfocus": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "mirrorfloor": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "missileguide": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "molen": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "monjum": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "monkeyt": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "mortar": {
+  "rev0": "cuts3+hb240+grid",
+  "rev1": "cuts3+hb240+grid"
+ },
+ "mrider": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "neonpollinator": {
+  "rev0": "cuts1+grid",
+  "rev1": "cuts1+grid"
+ },
+ "notturn": {
+  "rev0": "cuts3+hb80",
+  "rev1": "cuts3+hb80"
+ },
+ "nsclimb": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "numberball": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "numberline": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "orbitman": {
+  "rev0": "cuts3+hb256+grid",
+  "rev1": "cuts3+hb256+grid"
+ },
+ "paintball": {
+  "rev0": "cuts3+hb256+flashdraw+grid",
+  "rev1": "cuts3+hb256+flashdraw+grid"
+ },
+ "pairsdrop": {
+  "rev0": "cuts1+hb160",
+  "rev1": "cuts1+hb160"
+ },
+ "pakupaku": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "parking": {
+  "rev0": "cuts3+hb192+grid",
+  "rev1": "cuts3+hb192+grid"
+ },
+ "periscopeping": {
+  "rev0": "cuts3+hb224+flashcode+view80+grid",
+  "rev1": "cuts3+hb224+flashcode+view80+grid"
+ },
+ "pfit": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "phaserun": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "photonline": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "pileup": {
+  "rev0": "cuts1+hb160",
+  "rev1": "cuts1+hb160"
+ },
+ "pillars3d": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "pinclimb": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "pizzaarrow": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "plasmasplitter": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "portalj": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "pressbound": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "pressm": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "pulsepiper": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "pumppress": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "quantumleaper": {
+  "rev0": "cuts1+grid",
+  "rev1": "cuts1+grid"
+ },
+ "raid": {
+  "rev0": "cuts3+hb240+flashdraw+grid",
+  "rev1": "cuts3+hb240+flashdraw+grid"
+ },
+ "rbdrive": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "rebirth": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "recoilradar": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "refbals": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "reflector": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "regene": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "ricochetpins": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "ringblast": {
+  "rev0": "cuts3+hb176+grid",
+  "rev1": "cuts3+hb176+grid"
+ },
+ "rockettrail": {
+  "rev0": "cuts3+hb144+flashcode+view64",
+  "rev1": "cuts3+hb144+flashcode+view64"
+ },
+ "rolfrg": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "rollhold": {
+  "rev0": "cuts1+hb160",
+  "rev1": "cuts1+hb160"
+ },
+ "rollnrope": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "rolls": {
+  "rev0": "cuts3+hb128+flashcode",
+  "rev1": "cuts3+hb128+flashcode"
+ },
+ "ropecorral": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "rotatingtunnel": {
+  "rev0": "cuts1+grid",
+  "rev1": "cuts1+grid"
+ },
+ "rotationrod": {
+  "rev0": "cuts3+hb80+flashcode",
+  "rev1": "cuts3+hb80+flashcode"
+ },
+ "rps": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "rwheel": {
+  "rev0": "cuts3+hb256+grid",
+  "rev1": "cuts3+hb256+grid"
+ },
+ "scaffold": {
+  "rev0": "cuts1+hb128",
+  "rev1": "cuts1+hb128"
+ },
+ "scrambird": {
+  "rev0": "cuts3+hb96+flashdraw",
+  "rev1": "cuts3+hb96+flashdraw"
+ },
+ "screen": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "shiny": {
+  "rev0": "cuts3+hb208+flashcode+grid",
+  "rev1": "cuts3+hb208+flashcode+grid"
+ },
+ "skyfloor": {
+  "rev0": "cuts1+hb128",
+  "rev1": "cuts1+hb128"
+ },
+ "skygolf": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "skyraftsman": {
+  "rev0": "cuts3+hb256+flashcode+grid",
+  "rev1": "cuts3+hb256+flashcode+grid"
+ },
+ "slalom": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "slanes": {
+  "rev0": "cuts3+hb32+flashcode",
+  "rev1": "cuts3+hb32+flashcode"
+ },
+ "slashes": {
+  "rev0": "cuts1+grid",
+  "rev1": "cuts1+grid"
+ },
+ "slimestretcher": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "smilyangry": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "smokeg": {
+  "rev0": "cuts3+hb496+flashcode+view80+grid",
+  "rev1": "cuts3+hb496+flashcode+view80+grid"
+ },
+ "snake1": {
+  "rev0": "cuts3+hb112",
+  "rev1": "cuts3+hb112"
+ },
+ "snaky": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "spearain": {
+  "rev0": "cuts1+hb64",
+  "rev1": "cuts1+hb64"
+ },
+ "spincell": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "splitzig": {
+  "rev0": "cuts3+hb192+flashcode+view80+grid",
+  "rev1": "cuts3+hb192+flashcode+view80+grid"
+ },
+ "squarebar": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "stareater": {
+  "rev0": "cuts3+hb32+flashcode+view72",
+  "rev1": "cuts3+hb32+flashcode+view72"
+ },
+ "stompshelter": {
+  "rev0": "cuts3+hb64+flashcode",
+  "rev1": "cuts3+hb64+flashcode"
+ },
+ "stormveil": {
+  "rev0": "cuts3+hb192+grid",
+  "rev1": "cuts3+hb192+grid"
+ },
+ "subjump": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "sumten": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "sunflowersway": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "survivor": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "swingby": {
+  "rev0": "cuts3+hb304+flashcode+grid",
+  "rev1": "cuts3+hb304+flashcode+grid"
+ },
+ "switchboard": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "tapej": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "tappump": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "tarutobi": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "teeter": {
+  "rev0": "cuts3+hb384+flashcode+view88+grid",
+  "rev1": "cuts3+hb384+flashcode+view88+grid"
+ },
+ "thanoi": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "thrustlr": {
+  "rev0": "cuts3+hb400+flashcode+grid",
+  "rev1": "cuts3+hb400+flashcode+grid"
+ },
+ "thunder": {
+  "rev0": "cuts3+hb96+flashcode",
+  "rev1": "cuts3+hb96+flashcode"
+ },
+ "timbertest": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "tlanes": {
+  "rev0": "cuts3+hb256+grid",
+  "rev1": "cuts3+hb256+grid"
+ },
+ "tonguehunter": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "tornadotwister": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "totoge": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "tpunch": {
+  "rev0": "cuts3+hb64+flashcode+view96",
+  "rev1": "cuts3+hb64+flashcode+view96"
+ },
+ "ttfence": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "turbotunnel": {
+  "rev0": "cuts3+hb240+flashdraw+grid",
+  "rev1": "cuts3+hb240+flashdraw+grid"
+ },
+ "turbulent": {
+  "rev0": "cuts1+grid",
+  "rev1": "cuts1+grid"
+ },
+ "turtletide": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "twhols": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "twinjumpers": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "twinp": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "twofaced": {
+  "rev0": "cuts1+hb80",
+  "rev1": "cuts1+hb80"
+ },
+ "twolane": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "udcave": {
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
+ },
+ "unctrl": {
+  "rev0": "cuts1+hb192+grid",
+  "rev1": "cuts1+hb192+grid"
+ },
+ "up1way": {
+  "rev0": "cuts3+hb96",
+  "rev1": "cuts3+hb96"
+ },
+ "updownpress": {
+  "rev0": "cuts3+hb256+grid",
+  "rev1": "cuts3+hb256+grid"
+ },
+ "vbomb": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "vhwalls": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "vineclimber": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "wavybird": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "windowwasher": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "windpower": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "windrang": {
+  "rev0": "cuts1+hb96",
+  "rev1": "cuts1+hb96"
+ },
+ "wiper": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "zartan": {
+  "rev0": "defaults",
+  "rev1": "defaults"
+ },
+ "zipfall": {
+  "rev0": "cuts1",
+  "rev1": "cuts1"
+ },
+ "zoomio": {
+  "rev0": "cuts3+hb256+flashcode+grid",
+  "rev1": "cuts3+hb256+flashcode+grid"
+ }
+}

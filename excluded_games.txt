@@ -1,0 +1,76 @@
+# Games that do not fit the CHGame (tools/build_all.py skips them).
+# One id a line; after # why. Delete a line to try the game again.
+blazethrust          # rev0: RAM: needs 7580 B more than any plan saves; rev1: RAM: needs 7572 B more than any plan saves
+catchingwheel        # rev0: RAM: needs 8084 B more than any plan saves; rev1: RAM: needs 8076 B more than any plan saves
+chalkboard           # rev0: RAM: needs 24176 B more than any plan saves; rev1: RAM: needs 24168 B more than any plan saves
+circlew              # rev0: needs 835 hit boxes (at most 600 can fit); rev1: needs 835 hit boxes (at most 600 can fit)
+clinghop             # rev0: RAM: needs 6352 B more than any plan saves; rev1: RAM: needs 6344 B more than any plan saves
+dpistols             # rev0: RAM: needs 22368 B more than any plan saves; rev1: RAM: needs 22360 B more than any plan saves
+feedingfrenzy        # rev0: RAM: needs 9432 B more than any plan saves; rev1: RAM: needs 9424 B more than any plan saves
+froooog              # rev0: needs 1484 hit boxes (at most 600 can fit); rev1: needs 1484 hit boxes (at most 600 can fit)
+gtail                # rev0: RAM: needs 12500 B more than any plan saves; rev1: RAM: needs 12492 B more than any plan saves
+holes                # rev0: RAM: needs 9824 B more than any plan saves; rev1: RAM: needs 9816 B more than any plan saves
+hoppingp             # rev0: RAM: needs 18424 B more than any plan saves; rev1: RAM: needs 18416 B more than any plan saves
+infrange             # rev0: RAM: needs 21900 B more than any plan saves; rev1: RAM: needs 21892 B more than any plan saves
+jpaddle              # rev0: RAM: needs 17612 B more than any plan saves; rev1: RAM: needs 17604 B more than any plan saves
+jugglingact          # rev0: RAM: needs 9424 B more than any plan saves; rev1: RAM: needs 9416 B more than any plan saves
+lrain                # rev0: RAM: needs 136428 B more than any plan saves; rev1: RAM: needs 136420 B more than any plan saves
+marblebounce         # rev0: RAM: needs 19708 B more than any plan saves; rev1: RAM: needs 19700 B more than any plan saves
+mjamming             # rev0: RAM: needs 26692 B more than any plan saves; rev1: RAM: needs 26684 B more than any plan saves
+orbitgrazer          # rev0: RAM: needs 7148 B more than any plan saves; rev1: RAM: needs 7140 B more than any plan saves
+outpostpatrol        # rev0: RAM: needs 18088 B more than any plan saves; rev1: RAM: needs 18080 B more than any plan saves
+podmigration         # rev0: RAM: needs 7580 B more than any plan saves; rev1: RAM: needs 7572 B more than any plan saves
+pulsestream          # rev0: RAM: needs 26996 B more than any plan saves; rev1: RAM: needs 26988 B more than any plan saves
+revolvea             # rev0: RAM: needs 7388 B more than any plan saves; rev1: RAM: needs 7380 B more than any plan saves
+rring                # rev0: RAM: needs 8604 B more than any plan saves; rev1: RAM: needs 8596 B more than any plan saves
+sighton              # rev0: RAM: needs 10516 B more than any plan saves; rev1: RAM: needs 10508 B more than any plan saves
+sshake               # rev0: RAM: needs 10620 B more than any plan saves; rev1: RAM: needs 10612 B more than any plan saves
+stageseparation      # rev0: needs 859 hit boxes (at most 600 can fit); rev1: needs 859 hit boxes (at most 600 can fit)
+stillfirechoir       # rev0: RAM: needs 8308 B more than any plan saves; rev1: RAM: needs 8300 B more than any plan saves
+stompingbubbles      # rev0: RAM: needs 5532 B more than any plan saves; rev1: RAM: needs 5532 B more than any plan saves
+tectonictether       # rev0: RAM: needs 25928 B more than any plan saves; rev1: RAM: needs 25920 B more than any plan saves
+throwm               # rev0: RAM: needs 13072 B more than any plan saves; rev1: RAM: needs 13064 B more than any plan saves
+tilted               # rev0: RAM: needs 12228 B more than any plan saves; rev1: RAM: needs 12220 B more than any plan saves
+tlaser               # rev0: RAM: needs 15888 B more than any plan saves; rev1: RAM: needs 15880 B more than any plan saves
+trbeam               # rev0: needs 1007 hit boxes (at most 600 can fit); rev1: needs 1007 hit boxes (at most 600 can fit)
+trojandefense        # rev0: RAM: needs 16036 B more than any plan saves; rev1: RAM: needs 16028 B more than any plan saves
+upshot               # rev0: RAM: needs 10440 B more than any plan saves; rev1: RAM: needs 10432 B more than any plan saves
+zoneb                # rev0: RAM: needs 12032 B more than any plan saves; rev1: RAM: needs 12024 B more than any plan saves
+accelb               # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+bamboo               # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+baroll               # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+bladedancer          # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+bsfish               # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+catapult             # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+chargebeam           # rev0: drawn at 64% (under 73%): its 200x60 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x60 view is too big for the screen
+cleaner              # rev0: RAM: needs 6516 B more than any plan saves; rev1: RAM: needs 6508 B more than any plan saves
+cleanrobo            # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+counterb             # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+dfight               # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+doshin               # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+floors5              # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+footlaser            # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+golfme               # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+grenadier            # rev0: drawn at 64% (under 73%): its 200x80 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x80 view is too big for the screen
+growth               # rev0: drawn at 64% (under 73%): its 200x70 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x70 view is too big for the screen
+intow                # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+islash               # rev0: drawn at 64% (under 73%): its 200x50 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x50 view is too big for the screen
+kite                 # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+liedown              # rev0: drawn at 64% (under 73%): its 200x50 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x50 view is too big for the screen
+lightdark            # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+mfield               # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+mrider               # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+numberball           # rev0: drawn at 64% (under 73%): its 200x60 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x60 view is too big for the screen
+photonline           # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+portalj              # rev0: drawn at 64% (under 73%): its 200x50 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x50 view is too big for the screen
+pumppress            # rev0: drawn at 64% (under 73%): its 200x50 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x50 view is too big for the screen
+rebirth              # rev0: drawn at 64% (under 73%): its 200x50 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x50 view is too big for the screen
+rockettrail          # rev0: RAM: needs 8304 B more than any plan saves; rev1: RAM: needs 8296 B more than any plan saves
+shiny                # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+slimestretcher       # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+stareater            # rev0: RAM: needs 8972 B more than any plan saves; rev1: RAM: needs 8964 B more than any plan saves
+tapej                # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+tlanes               # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+twofaced             # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+up1way               # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
+updownpress          # rev0: drawn at 64% (under 73%): its 200x100 view is too big for the screen; rev1: drawn at 64% (under 73%): its 200x100 view is too big for the screen
