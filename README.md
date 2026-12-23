@@ -7,7 +7,9 @@ on the [CHGame](https://github.com/bateske/CHGame) handheld: a 48 MHz RISC-V
 screen, eight buttons and a buzzer.
 
 <p align="center">
+<img src="docs/game-thunder.png" width="256" alt="Thunder on the CHGame">
 <img src="docs/cart.png" width="256" alt="The Crisp Game Lib cart's cover in the CHGame's visual menu">
+<img src="docs/game-hexmin.png" width="256" alt="Hexmin on the CHGame">
 </p>
 
 <p align="center">
@@ -15,7 +17,7 @@ screen, eight buttons and a buzzer.
 <img src="docs/game-bblast.png" width="256" alt="B Blast on the CHGame">
 <img src="docs/game-rwheel.png" width="256" alt="R Wheel on the CHGame">
 </p>
-<p align="center"><sub>The cart's cover in the CHGame's visual menu, and Ant Lion, B Blast and R Wheel running on the CHGame (in the CHGame emulator).</sub></p>
+<p align="center"><sub>The cart's cover in the CHGame's visual menu, between Thunder and Hexmin, and Ant Lion, B Blast and R Wheel: running on the CHGame (in the CHGame emulator).</sub></p>
 
 The games come from the SDL port (crisp-game-lib-portable-sdl), unchanged:
 192 of its 266 fit the CHGame. [excluded_games.txt](excluded_games.txt) says
