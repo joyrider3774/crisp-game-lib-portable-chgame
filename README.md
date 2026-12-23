@@ -58,6 +58,7 @@ worker) and writes to `out/`:
 |---|---|
 | `crisp-games.chgame` | the cart with every game that built |
 | `carts/<id>.chgame` | each game on a cart of its own |
+| `crisp-game-lib-chgame.zip` | the release, one zip with no zips inside: `crisp-games.chgame` at its root, each game's cart in `carts/`, and an SD card's files per board in `sdcard-rev0/` and `sdcard-rev1/` (the games in a CRISP GAME LIB menu folder with a folder per letter inside; its `README.txt` says how to add them to a card that already has games) |
 | `bin/<board>/<id>.bin` | the binaries |
 | `report.csv` | flash, RAM and RAM tier of every build, and why any failed |
 | `logs/<board>/<id>.txt` | each build's output |
@@ -74,7 +75,14 @@ with this port's own library (`tools/shot/shot_host.c`, needs gcc).
 `--refresh-shots` makes them all again, `--shots rendered` only renders.
 
 Options: `--games`, `--boards`, `--jobs`, `--no-build` (carts from an
-earlier run's binaries), `--no-shots`, `--no-cart`, `--cli`, `--gcc`.
+earlier run's binaries), `--no-shots`, `--no-cart`, `--no-package`, `--cli`,
+`--gcc`.
+
+The zip's SD card files are made by chcart, the CHGame tools that write a
+card's menu index, CHG files and pictures. It comes from a checkout of
+[bateske/CHGame](https://github.com/bateske/CHGame): `--chgame-tools` (or
+`$CHGAME_TOOLS`) names its `tools/` folder, by default `../CHGame/tools`.
+Without one the zip is left out and the carts are still made.
 
 What the build needs besides the toolchain is kept in the repository:
 [screenshots/](screenshots/), `hitbox_peaks.json` (the most hit boxes each
@@ -94,10 +102,12 @@ stack, measured in the CHGame emulator when it is beside this repository:
 [.github/workflows/build-releases.yml](.github/workflows/build-releases.yml)
 is run by hand (Actions > Build releases > Run workflow). It installs
 arduino-cli and the CHGame board package (pinned versions), builds every game
-for both boards and uploads the carts and the report as an artifact. Give it a
-version (for example `v1.0`) and it also makes a GitHub release tagged with
-that version, with `crisp-games.chgame` and every game's own `.chgame` as
-downloads; leave the version empty to only build.
+for both boards, fetches chcart from bateske/CHGame (`tools/`, `spec/` and
+`platform/bootloader/src/` at a pinned commit) and uploads the zip and the
+report as an artifact. Give it a version (for example `v1.0`) and it also
+makes a GitHub release tagged with that version, with
+`crisp-game-lib-chgame-<version>.zip` as its download; leave the version
+empty to only build.
 
 Put a cart on the card with the CHGame tools: `chgame cart deploy
 out/crisp-games.chgame --card E:\`.

@@ -17,6 +17,11 @@ Output (out/):
                            for a board get that board's binary; a game with
                            none is left out)
     carts/<id>.chgame      each game on a cart of its own
+    crisp-game-lib-chgame.zip  the release: crisp-games.chgame, the carts in
+                           carts/, and an SD card's
+                           files per board (sdcard-<board>/: GAMES/ with a
+                           CRISP GAME LIB menu folder); needs tools/ of a
+                           bateske/CHGame checkout (--chgame-tools)
     shots/<id>.png         pictures made in this run, also copied to
                            screenshots/<id>.png (kept in the repository; a
                            build uses those, --refresh-shots makes them again)
@@ -1066,6 +1071,101 @@ def write_carts(games, results, boards, all_path, single_dir, covers=None):
     return len(all_games)
 
 
+# ------------------------------------------------------------------ package
+
+# The release as one zip (no zips inside it): the cart with every game at
+# its root, each game's own cart in carts/, and an SD card's
+# files per board, in a CRISP GAME LIB menu folder with the letters inside.
+# The card's files are made by chcart (tools/chcart in bateske/CHGame: the
+# menu index, the CHG files and the pictures, as spec/card.md has them).
+PACKAGE_FOLDER = "CRISP GAME LIB"
+DEFAULT_CHGAME_TOOLS = ROOT.parent / "CHGame" / "tools"
+
+PACKAGE_README = """Crisp Game Lib for the CHGame
+=============================
+
+{games} crisp-game-lib games by ABA Games, for the CHGame Rev0 and Rev1.
+{url}
+
+crisp-games.chgame
+    Every game on one cart, in a menu folder per letter. With the CHGame
+    tools: chgame cart deploy crisp-games.chgame --card E:\\
+    (it brings its own menu: the card's MENU.IDX, MENU.BG, COVER.PIC and
+    SYSTEM.PIC are replaced by the cart's).
+
+carts/<game>.chgame
+    Each game on a cart of its own.
+
+sdcard-rev0/, sdcard-rev1/
+    The files of an SD card, for your board (the board is printed on the
+    CHGame; a card's games install on that board only). They put the games
+    in a "{folder}" menu folder, with a folder per letter inside it.
+    - An empty card, or one without a menu of its own: copy everything in
+      the folder for your board to the card's root.
+    - A card that already has games: copy only GAMES/{short} into the
+      card's GAMES folder. If the card has no GAMES/MENU.IDX, copy that file
+      too: it names the folder "{folder}" (without it the menu shows it as
+      {short}). Your other games stay listed as before.
+    The card must be FAT32 or FAT16.
+
+Games and crisp-game-lib by ABA Games; the C ports and this port by
+joyrider3774; the CHGame by bateske. Each cart holds the licences.
+"""
+
+
+def load_chcart(tools_dir):
+    """chcart's zipio and runtime from a bateske/CHGame checkout's tools/,
+    or None if there is none."""
+    tools_dir = Path(tools_dir)
+    if not (tools_dir / "chcart" / "runtime.py").exists():
+        return None
+    if str(tools_dir) not in sys.path:
+        sys.path.insert(0, str(tools_dir))
+    from chcart import runtime, zipio  # noqa: E402
+    return zipio, runtime
+
+
+def write_package(path, all_cart, single_dir, boards, chcart):
+    """The release zip (see PACKAGE_FOLDER above). Returns the number of
+    files in it."""
+    zipio, runtime = chcart
+    issues = []
+    cart = zipio.load(str(all_cart), issues)
+    for i in issues:
+        if i.error:
+            raise RuntimeError(f"{all_cart}: {i}")
+    built = {g.id for g in cart.games}
+    # The same cart one folder down: every game under CRISP GAME LIB.
+    for g in cart.games:
+        g.folder = f"{PACKAGE_FOLDER}/{g.folder}" if g.folder else PACKAGE_FOLDER
+    cart.folder_covers = {f"{PACKAGE_FOLDER}/{k}": v for k, v in cart.folder_covers.items()}
+    cart.folder_backgrounds = {f"{PACKAGE_FOLDER}/{k}": v
+                               for k, v in cart.folder_backgrounds.items()}
+    if cart.cover:
+        cart.folder_covers[PACKAGE_FOLDER] = cart.cover
+    cart.launch = None
+    entries = {"crisp-games.chgame": Path(all_cart).read_bytes()}
+    for f in sorted(single_dir.glob("*.chgame")):
+        if f.stem in built:
+            entries[f"carts/{f.name}"] = f.read_bytes()
+    short = None
+    for board in boards:
+        for p, data in runtime.prepare(cart, board).items():
+            entries[f"sdcard-{board}/{p}"] = data
+            if p.count("/") == 2 and short is None:
+                short = p.split("/")[1]
+    entries["README.txt"] = PACKAGE_README.format(
+        games=len(cart.games), url=REPO_URL, folder=PACKAGE_FOLDER,
+        short=short or "?").replace("\n", "\r\n").encode("ascii")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for name in sorted(entries):
+            zi = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(zi, entries[name])
+    return len(entries)
+
+
 # ------------------------------------------------------------------ excluded
 
 def read_excluded():
@@ -1150,6 +1250,12 @@ def main():
                     help="cart pictures: another port's screenshot when there is one, "
                     "else rendered (auto); always rendered; only existing ones")
     ap.add_argument("--cart", default=str(OUT / "crisp-games.chgame"))
+    ap.add_argument("--package", default=str(OUT / "crisp-game-lib-chgame.zip"),
+                    help="the release zip: the carts and each board's SD card files")
+    ap.add_argument("--chgame-tools", default=os.environ.get("CHGAME_TOOLS", str(DEFAULT_CHGAME_TOOLS)),
+                    help="tools/ of a bateske/CHGame checkout, for the SD card files in the "
+                         "package (default: $CHGAME_TOOLS, else ../CHGame/tools)")
+    ap.add_argument("--no-package", action="store_true")
     a = ap.parse_args()
 
     if a.out:
@@ -1157,6 +1263,8 @@ def main():
         WRITE_STATE = False
         if a.cart == str(ROOT / "out" / "crisp-games.chgame"):
             a.cart = str(OUT / "crisp-games.chgame")
+        if a.package == str(ROOT / "out" / "crisp-game-lib-chgame.zip"):
+            a.package = str(OUT / "crisp-game-lib-chgame.zip")
     cli = a.cli or next((c for c in DEFAULT_CLI if c and Path(c).exists()), None)
     if not cli:
         sys.exit("arduino-cli not found: pass --cli")
@@ -1301,6 +1409,15 @@ def main():
         n = write_carts(games, results, boards, Path(a.cart), OUT / "carts",
                         make_covers(cart_games(games, results, boards)))
         print(f"Carts: {a.cart} ({n} games), and one each in {OUT / 'carts'}")
+        if n and not a.no_package:
+            chcart = load_chcart(a.chgame_tools)
+            if chcart is None:
+                print(f"Package: left out, no chcart in {a.chgame_tools} (--chgame-tools: "
+                      "tools/ of a bateske/CHGame checkout)")
+            else:
+                pkg = Path(a.package)
+                k = write_package(pkg, Path(a.cart), OUT / "carts", boards, chcart)
+                print(f"Package: {pkg} ({k} files, {pkg.stat().st_size // 1024} KB)")
     return 1 if failed else 0
 
 

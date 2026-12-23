@@ -1,13 +1,16 @@
-# Builds every game for the CHGame (Rev0 and Rev1) on a Linux runner and packs the carts:
-# out/crisp-games.chgame with every game, and out/carts/<id>.chgame with each game on its own.
-# They are uploaded as an artifact. Run by hand: with a version given, it also makes a GitHub
-# release of that version (tagged with it) with every game's cart and the combined cart as
-# downloads; with the version left empty it only builds.
+# Builds every game for the CHGame (Rev0 and Rev1) on a Linux runner and packs them into one zip
+# (no zips inside it): the cart with every game (crisp-games.chgame) at its root, each game's own
+# cart in carts/, and an SD card's files per board (sdcard-rev0/,
+# sdcard-rev1/: the games in a CRISP GAME LIB menu folder with a folder per letter inside). The
+# zip is uploaded as an artifact. Run by hand: with a version given, it also makes a GitHub
+# release of that version (tagged with it) with the zip as its download; with the version left
+# empty it only builds.
 #
 # Everything the build needs besides the toolchain is in the repository: the games, the cart
 # pictures (screenshots/), each game's measured hit boxes (hitbox_peaks.json), the plan each game
 # builds with (build_plans.json) and the games that do not fit (excluded_games.txt). So the
-# runner only needs arduino-cli, the CHGame board package and Python with Pillow.
+# runner only needs arduino-cli, the CHGame board package, Python with Pillow, and chcart (the
+# CHGame tools that write a card's menu files) from bateske/CHGame.
 #
 # The toolchain is pinned to the versions the port is developed against, so a build a year from
 # now is the same build.
@@ -29,6 +32,11 @@ env:
   # desktop, but it is an ordinary board manager index, so arduino-cli installs it here like any
   # other. It brings its own riscv-none-embed-gcc, including an x86_64-linux-gnu build
   CORE_CHGAME: 0.4.1
+  # bateske/CHGame's tools (chcart) for the SD card files, at the commit the port was checked
+  # against: its tools/, spec/ (the menu's default pictures) and platform/bootloader/src/ (the
+  # menu's font)
+  CHGAME_REPO: https://github.com/bateske/CHGame
+  CHGAME_COMMIT: 921c348faa4211caa20bfce504a5b15f014a2c47
 
 permissions:
   contents: write   # for the release and its tag
@@ -84,18 +92,30 @@ jobs:
       - name: Install Pillow, for the carts' pictures
         run: python3 -m pip install --quiet --break-system-packages Pillow
 
-      - name: Build every game and pack the carts
+      - name: Fetch the CHGame tools (chcart)
+        run: |
+          set -e
+          git init -q "$RUNNER_TEMP/CHGame"
+          cd "$RUNNER_TEMP/CHGame"
+          git remote add origin "$CHGAME_REPO"
+          git sparse-checkout set --no-cone /tools/ /spec/ /platform/bootloader/src/
+          git fetch -q --depth 1 --filter=blob:none origin "$CHGAME_COMMIT"
+          git checkout -q FETCH_HEAD
+          test -f tools/chcart/runtime.py
+
+      - name: Build every game and pack them
         run: |
           # one build per CPU, in parallel; the plans in build_plans.json mean no trial builds
-          python3 tools/build_all.py --cli "$(command -v arduino-cli)" --jobs "$(nproc)"
+          python3 tools/build_all.py --cli "$(command -v arduino-cli)" --jobs "$(nproc)" \
+            --chgame-tools "$RUNNER_TEMP/CHGame/tools"
+          test -f out/crisp-game-lib-chgame.zip
 
-      - name: Upload the carts
+      - name: Upload the zip
         uses: actions/upload-artifact@v4
         with:
-          name: crisp-games-chgame
+          name: crisp-game-lib-chgame
           path: |
-            out/crisp-games.chgame
-            out/carts/
+            out/crisp-game-lib-chgame.zip
             out/report.csv
           if-no-files-found: error
 
@@ -122,16 +142,21 @@ jobs:
             exit 1
           fi
           games=$(ls out/carts/*.chgame | wc -l)
+          zip="crisp-game-lib-chgame-${VERSION}.zip"
+          cp out/crisp-game-lib-chgame.zip "$zip"
           cat > notes.md <<EOF
-          Crisp Game Lib for the CHGame: ${games} games, for Rev0 and Rev1.
+          Crisp Game Lib for the CHGame: ${games} games, for Rev0 and Rev1, in one zip:
 
-          - **crisp-games.chgame**: every game, in a menu folder per letter. Put it on a card
-            with the CHGame tools: \`chgame cart deploy crisp-games.chgame --card E:\\\`
-          - **<game>.chgame**: each game on a cart of its own.
+          - **crisp-games.chgame**: every game on one cart, in a menu folder per letter. Put it
+            on a card with the CHGame tools: \`chgame cart deploy crisp-games.chgame --card E:\\\`
+          - **carts/**: each game on a cart of its own.
+          - **sdcard-rev0/**, **sdcard-rev1/**: an SD card's files for your board, the games in a
+            CRISP GAME LIB menu folder with a folder per letter inside. README.txt in the zip says
+            how to add them to a card that already has games.
 
           Games and crisp-game-lib by ABA Games; the C ports and this port by joyrider3774; the
           CHGame by bateske. See the README for the credits and licences.
           EOF
           # The tag is made on the commit this run built
           gh release create "$VERSION" --target "$GITHUB_SHA" --title "$VERSION" \
-            --notes-file notes.md out/crisp-games.chgame out/carts/*.chgame
+            --notes-file notes.md "$zip"
