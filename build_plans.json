@@ -821,7 +821,7 @@
  },
  "tpunch": {
   "rev0": "cuts3+hb64+flashcode+view96",
-  "rev1": "cuts3+hb64+flashcode+view96"
+  "rev1": "cuts3+hb64+flashcode+view88"
  },
  "ttfence": {
   "rev0": "defaults",
@@ -888,8 +888,8 @@
   "rev1": "defaults"
  },
  "wavybird": {
-  "rev0": "cuts1",
-  "rev1": "cuts1"
+  "rev0": "cuts1+hb192",
+  "rev1": "cuts1+hb192"
  },
  "windowwasher": {
   "rev0": "defaults",
