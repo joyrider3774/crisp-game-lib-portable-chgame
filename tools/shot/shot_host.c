@@ -26,7 +26,13 @@ static uint8_t fb[PANEL][PANEL];
 static uint8_t best[PANEL][PANEL];
 static uint8_t pending[PANEL][PANEL];
 static int pendingScore = -1;
-static unsigned char pal[16][3];
+// 16 crisp colours (15 and the border), then the title band's background
+// and text (BAND_BG, BAND_FG): the CHGame menu's red and cream, which stand
+// out on light and dark games alike (and are among the colours a menu
+// picture may use freely).
+static unsigned char pal[18][3];
+#define BAND_BG 16
+#define BAND_FG 17
 static int viewPxW, viewPxH, offX, offY;
 static float scale = 1;
 static int clipX0, clipY0, clipX1, clipY1;
@@ -122,7 +128,7 @@ static void titleBand(const char *title) {
   if (len > maxChars) len = maxChars;
   int bandH = 9;
   for (int y = 0; y < bandH; y++)
-    for (int x = 0; x < PANEL; x++) best[y][x] = 15;
+    for (int x = 0; x < PANEL; x++) best[y][x] = BAND_BG;
   int x0 = (PANEL - len * 6) / 2;
   for (int i = 0; i < len; i++) {
     int ch = (unsigned char)title[i];
@@ -130,7 +136,7 @@ static void titleBand(const char *title) {
     const uint8_t *bits = textPatternBits[ch - '!'];
     for (int gy = 0; gy < CHARACTER_HEIGHT; gy++)
       for (int gx = 0; gx < CHARACTER_WIDTH; gx++)
-        if ((bits[gy] >> gx) & 1) best[1 + gy][x0 + i * 6 + gx] = BLACK;
+        if ((bits[gy] >> gx) & 1) best[1 + gy][x0 + i * 6 + gx] = BAND_FG;
   }
 }
 
@@ -183,6 +189,8 @@ int main(int argc, char **argv) {
   }
   if (getenv("SHOT_DEBUG")) fprintf(stderr, "best %d playTicks %d\n", bestScore, playTicks);
   if (bestScore < 0) memcpy(best, fb, sizeof(fb));
+  pal[BAND_BG][0] = 0xD6; pal[BAND_BG][1] = 0x20; pal[BAND_BG][2] = 0x20;
+  pal[BAND_FG][0] = 0xFF; pal[BAND_FG][1] = 0xF4; pal[BAND_FG][2] = 0xD6;
   titleBand(g.title);
   FILE *f = fopen(argv[1], "wb");
   if (!f) return 1;
