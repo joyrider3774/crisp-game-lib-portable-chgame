@@ -40,6 +40,30 @@ cart of its own.
 Games that use the mouse show a cursor that the D-pad moves. Each game keeps
 its hi-score in flash.
 
+### Play it in your browser
+
+**[Play the cart in the CHGame web emulator](https://play.chgame.website/CHGame_Emulator.html?rom=https%3A%2F%2Fraw.githubusercontent.com%2Fjoyrider3774%2Fcrisp-game-lib-portable-chgame%2Fmaster%2Fcart%2Fcrisp-games.chgame&board=rev0)**:
+the cart with every game ([cart/crisp-games.chgame](cart/crisp-games.chgame)),
+in the CHGame's own menu.
+
+To embed it in a web page (a forum post, for example; GitHub does not show
+iframes):
+
+```html
+<iframe src="https://play.chgame.website/CHGame_Emulator.html?embed=1&amp;view=compact&amp;rom=https%3A%2F%2Fraw.githubusercontent.com%2Fjoyrider3774%2Fcrisp-game-lib-portable-chgame%2Fmaster%2Fcart%2Fcrisp-games.chgame&amp;board=rev0" title="CHGame player" width="560" height="760" style="max-width:100%;border:0" allow="fullscreen; gamepad; autoplay" allowfullscreen></iframe>
+```
+
+The emulator loads the cart from `raw.githubusercontent.com`, which lets other
+sites fetch it; a release download (`github.com/.../releases/download/...`)
+does not, so the emulator cannot load one ("Failed to fetch").
+
+## Downloads
+
+The [releases](https://github.com/joyrider3774/crisp-game-lib-portable-chgame/releases)
+have `crisp-games.chgame` and a zip with it, every game's own cart
+(`carts/`) and an SD card's files for each board (`sdcard-rev0/`,
+`sdcard-rev1/`, with a README on adding them to a card).
+
 ## Building
 
 Needs the CHGame board package (0.4.1 or later) and `arduino-cli` (the one
