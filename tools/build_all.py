@@ -505,17 +505,35 @@ def ebss_of(mapf, ram):
     return (0x20000010 + int(ram) + 3) & ~3
 
 
+# The play that measures the stack: 60 s of A taps, holds and quick repeats
+# (12 s and 30 s missed the deepest paths of some games).
+STACK_SECONDS = 60
+
+
+def _stack_presses():
+    out, t, i = [], 1.0, 0
+    pattern = [(0.2, 2.0), (2.0, 1.0), (0.5, 1.5), (1.0, 0.5), (0.3, 0.7), (1.5, 1.0),
+               (0.1, 0.3), (0.1, 0.6)]
+    while t < STACK_SECONDS - 0.5:
+        dur, gap = pattern[i % len(pattern)]
+        out += ["--press", f"a@{t:.2f}:{dur}"]
+        t += dur + gap
+        i += 1
+    return out
+
+
+STACK_PRESSES = _stack_presses()
+
+
 def measure_stack(binf, board, ram, mapf=None):
-    """Plays a build in the emulator for 12 s and returns the most stack it
+    """Plays a build in the emulator for STACK_SECONDS and returns the most stack it
     used (bytes), STACK_REACHED, or None."""
     if not EMULATOR:
         return None
     ebss = ebss_of(mapf, ram) if mapf else (0x20000010 + int(ram) + 3) & ~3
     n = (0x20005000 - ebss) // 4
-    cmd = [EMULATOR, str(binf), "12", os.devnull, "--board", board, "--no-bootloader",
-           "--press", "a@1:0.2", "--press", "a@3:2", "--press", "a@6:0.5",
-           "--press", "a@8:1", "--press", "a@9.5:0.3", "--press", "a@10.5:1.5",
-           "--mem", "%08x" % ebss, str(n)]
+    cmd = [EMULATOR, str(binf), str(STACK_SECONDS), os.devnull, "--board", board,
+           "--no-bootloader", *STACK_PRESSES, "--mem", "%08x" % ebss, str(n)]
     try:
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
     except subprocess.TimeoutExpired:
